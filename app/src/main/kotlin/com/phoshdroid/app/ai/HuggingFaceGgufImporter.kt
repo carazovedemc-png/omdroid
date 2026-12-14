@@ -42,7 +42,9 @@ object HuggingFaceGgufImporter {
                 if (sha.matches(Regex("[0-9a-fA-F]{64}"))) hashes[name] = sha.lowercase(Locale.ROOT)
             }
             require(ggufs.isNotEmpty()) { "В репозитории не найдено GGUF-файлов. Сейчас поддерживается импорт GGUF для llama.cpp." }
-            val groups = groupShards(ggufs)
+            val rootGgufs = ggufs.filter { !it.first.contains("/") && !it.first.contains("\\") }
+            require(rootGgufs.isNotEmpty()) { "GGUF найден, но файлы лежат во вложенных папках. Сейчас импорт поддерживает GGUF в корне репозитория." }
+            val groups = groupShards(rootGgufs)
             val alternatives = groups.map { group ->
                 buildEntry(repo, revision, displayName, group, hashes, root.optString("license", "Не указана"))
             }
@@ -100,7 +102,7 @@ object HuggingFaceGgufImporter {
             backend = InferenceBackend.LLAMACPP,
             llamaCpp = LlamaCppSpec(
                 modelFile = first, context = 4096, ubatch = LlamaCppSpec.DEFAULT_UBATCH,
-                residentGib = minOf(8.0, maxOf(2.0, gib * 0.25)),
+                residentGib = gib,
                 pager = MoePagerSpec(pool = 64, bias = 0.005, readers = 4, overlap = true),
             ),
         )
