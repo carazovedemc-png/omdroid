@@ -18,7 +18,7 @@
     <string name="guest_update_desktop_files">Installing desktop files</string>
     <string name="guest_update_finishing">Finishing update</string>
     <string name="error_desktop_update">The desktop update could not be installed. Your files are safe. Retry to restore the previous desktop and try again.</string>
-    <string name="app_name">Omdroid</string>
+    <string name="app_name">EDM LLM</string>
     <string name="notification_title">Omarchy desktop is running</string>
     <string name="notification_text">Hyprland session active</string>
     <string name="notification_limits_short">Android may stop desktop apps. Expand for the fix.</string>
@@ -141,10 +141,10 @@
 
     <!-- Headless agent mode -->
     <!-- Launcher icon label inside the Omdroid APK (overridden to "Omdroid Agent" in the standalone flavour). -->
-    <string name="tensorfold_launcher_label">Omdroid Agent</string>
-    <string name="tensorfold_label">Omdroid Agent</string>
+    <string name="tensorfold_launcher_label">EDM LLM</string>
+    <string name="tensorfold_label">EDM LLM</string>
     <!-- Masthead: brand left, mode and live clock right (caps applied in the layout). -->
-    <string name="tf_masthead_brand">Omdroid</string>
+    <string name="tf_masthead_brand">EDM LABS</string>
     <string name="tf_masthead_agent">Agent</string>
     <string name="tf_masthead_clock">%1$s · %2$s</string>
     <string name="tf_status_dot" translatable="false">●</string>
