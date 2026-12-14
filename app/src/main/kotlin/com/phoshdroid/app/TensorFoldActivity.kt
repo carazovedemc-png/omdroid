@@ -747,7 +747,8 @@ class TensorFoldActivity : AppCompatActivity() {
                 .sortedBy { it.key }
                 .joinToString(",") { "${it.key}:${it.value}" }
         val installedKey = installedModelPaths.sorted().joinToString(",")
-        return "$installedKey|$selectedModelId|$sessionBusy|$phaseKey|$stagedKey"
+        val catalogueKey = catalogue?.models?.joinToString(",") { it.id }.orEmpty()
+        return "$catalogueKey|$installedKey|$selectedModelId|$sessionBusy|$phaseKey|$stagedKey"
     }
 
     private fun renderModelRows(forceRebuild: Boolean = false) {
