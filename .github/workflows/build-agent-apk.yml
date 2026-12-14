@@ -1,4 +1,4 @@
-name: Build Omdroid Agent APK
+name: Build EDM LLM APK
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-agent:
-    name: Assemble Omdroid Agent release APK
+    name: Assemble EDM LLM release APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -32,13 +32,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Assemble Agent release APK
+      - name: Assemble EDM LLM release APK
         run: ./gradlew --no-daemon :app:assembleTensorfoldRelease
 
-      - name: Upload Agent APK
+      - name: Upload EDM LLM APK
         uses: actions/upload-artifact@v4
         with:
-          name: omdroid-agent-release-apk
+          name: edm-llm-release-apk
           path: app/build/outputs/apk/tensorfold/release/*.apk
           if-no-files-found: error
           retention-days: 14
