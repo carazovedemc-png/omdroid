@@ -52,7 +52,7 @@ jobs:
               echo "NDK installation failed after three attempts"
               exit 1
             fi
-            rm -rf "${ANDROID_HOME}/ndk/27.2.12479018"
+            rm -rf "${ANDROID_HOME}/ndk/27.2.12479018" "${ANDROID_HOME}/.temp" "$HOME/.android/cache"
             sleep 5
           done
 
