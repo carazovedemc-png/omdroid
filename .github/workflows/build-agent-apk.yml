@@ -33,7 +33,11 @@ jobs:
           packages: ''
 
       - name: Accept Android SDK licenses
-        run: yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses
+        run: |
+          set +o pipefail
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses
+          status=${PIPESTATUS[1]}
+          exit "$status"
 
       - name: Install Android SDK platform tools
         run: "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platform-tools"
