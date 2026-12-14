@@ -598,10 +598,11 @@ class TensorFoldActivity : AppCompatActivity() {
         fields.addView(nameInput); fields.addView(urlInput)
         val dialog = MaterialAlertDialogBuilder(this).setTitle("Добавить модель")
             .setMessage("Вставь ссылку на публичный репозиторий Hugging Face с GGUF-файлами.")
-            .setView(fields).setNegativeButton("Отмена", null).setPositiveButton("Найти GGUF", null).create()
+            .setView(fields).setNegativeButton("Отмена", null).setPositiveButton("Применить", null).create()
         dialog.setOnShowListener {
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val name = nameInput.text.toString().trim(); val url = urlInput.text.toString().trim()
+                if (name.isBlank()) { nameInput.error = "Введи название модели"; return@setOnClickListener }
                 if (url.isBlank()) { urlInput.error = "Вставь ссылку Hugging Face"; return@setOnClickListener }
                 dialog.dismiss(); inspectHuggingFaceModel(url, name)
             }
