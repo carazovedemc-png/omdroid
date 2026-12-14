@@ -593,8 +593,8 @@ class TensorFoldActivity : AppCompatActivity() {
 
     private fun showAddModelDialog() {
         val fields = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dpToPx(20f), dpToPx(8f), dpToPx(20f), 0) }
-        val nameInput = EditText(this).apply { hint = "Название модели"; singleLine = true; setTextColor(palette.onSurface) }
-        val urlInput = EditText(this).apply { hint = "https://huggingface.co/автор/модель"; singleLine = true; setTextColor(palette.onSurface) }
+        val nameInput = EditText(this).apply { hint = "Название модели"; isSingleLine = true; setTextColor(palette.onSurface) }
+        val urlInput = EditText(this).apply { hint = "https://huggingface.co/автор/модель"; isSingleLine = true; setTextColor(palette.onSurface) }
         fields.addView(nameInput); fields.addView(urlInput)
         val dialog = MaterialAlertDialogBuilder(this).setTitle("Добавить модель")
             .setMessage("Вставь ссылку на публичный репозиторий Hugging Face с GGUF-файлами.")
