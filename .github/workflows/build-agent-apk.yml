@@ -39,9 +39,22 @@ jobs:
           status=${PIPESTATUS[1]}
           exit "$status"
 
-      - name: Install Android SDK platform tools
+      - name: Install Android SDK platform tools and NDK
         run: |
-          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platform-tools"
+          set -e
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          "$SDKMANAGER" "platform-tools"
+          for attempt in 1 2 3; do
+            if "$SDKMANAGER" "ndk;27.2.12479018"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "NDK installation failed after three attempts"
+              exit 1
+            fi
+            rm -rf "${ANDROID_HOME}/ndk/27.2.12479018"
+            sleep 5
+          done
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
