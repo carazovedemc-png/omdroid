@@ -68,6 +68,8 @@ import com.phoshdroid.app.ai.DownloadNetworkDecision
 import com.phoshdroid.app.ai.DownloadSpacePlan
 import com.phoshdroid.app.ai.MatrixSplashView
 import com.phoshdroid.app.ai.ModelCatalogue
+import com.phoshdroid.app.ai.ModelCatalogueStore
+import com.phoshdroid.app.ai.HuggingFaceGgufImporter
 import com.phoshdroid.app.ai.resolveNight
 import android.system.Os
 import android.system.OsConstants
